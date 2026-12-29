@@ -11,7 +11,7 @@ class PathRepository:
     def replace_repo_content(self, positions: Iterable[Position]):
         paths: defaultdict[str, list[Position]] = defaultdict(list)
         for position in positions:
-            paths[position.path_id].append(position)
+            paths[position.id].append(position)
         for path in paths.values():
             path.sort(key=lambda position: position.index)
         self.paths = dict(paths)
@@ -19,9 +19,9 @@ class PathRepository:
     def path_ids(self) -> list[str]:
         return list(self.paths.keys())
 
-    def get_path(self, path_id: str) -> list[Position]:
+    def get_path(self, id: str) -> list[Position]:
         try:
-            return self.paths[path_id]
+            return self.paths[id]
         except KeyError:    
-            raise PathNotFoundError(f"Path with id '{path_id}' not found")
+            raise PathNotFoundError(f"Path with id '{id}' not found")
         
