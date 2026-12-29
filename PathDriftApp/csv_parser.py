@@ -9,8 +9,9 @@ req_columns = ("id", "index", "x", "y", "z", "rx", "ry", "rz")
 
 def parse_pos(lines: Iterable[str]) -> Iterator[Position | RowError]:
     reader = csv.DictReader(lines)
-    try: 
-        missing_columns = set(req_columns) - set(reader.fieldnames)
+    try:
+        reader.fieldnames = [name.strip().lower() for name in reader.fieldnames or []]
+        missing_columns = [col for col in req_columns if col not in reader.fieldnames]
         if missing_columns:
             raise CSVvalidationError(f"Missing required columns: {', '.join(missing_columns)}")
 
