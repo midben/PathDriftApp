@@ -1,9 +1,7 @@
 import asyncio
 import io
-import os
 from collections.abc import Iterable
 from dataclasses import dataclass
-from pyclbr import Class
 from typing import BinaryIO
 
 from .csv_parser import parse_pos
@@ -35,6 +33,9 @@ class IngestionService:
                 else:
                     loaded += 1
                     yield result
+
+            if not loaded:
+                raise CSVvalidationError("No valid rows found in CSV file")
                 
 
         text = io.TextIOWrapper(file, encoding="utf-8-sig", newline="")
