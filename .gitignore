@@ -1,3 +1,5 @@
 .pytest_cache
 PathDriftApp/__pycache__
 tests/__pycache__
+.venv
+PathDriftApp/api/__pycache__
