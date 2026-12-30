@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pyclbr import Class
 from typing import BinaryIO
 
-from .csv_parser import parse_csv, parse_pos
+from .csv_parser import parse_pos
 from .errors import CSVvalidationError
 from .models import Position, RowError
 from .repository import PathRepository
@@ -27,7 +27,7 @@ class IngestionService:
         errors: list[RowError] = []
         loaded=0
 
-        def valid_pos(lines: io.textIOWrapper) -> Iterable[Position]:
+        def valid_pos(lines: io.TextIOWrapper) -> Iterable[Position]:
             nonlocal loaded
             for result in parse_pos(lines):
                 if isinstance(result, RowError):
@@ -35,9 +35,11 @@ class IngestionService:
                 else:
                     loaded += 1
                     yield result
+                
 
         text = io.TextIOWrapper(file, encoding="utf-8-sig", newline="")
         try:
             self.repository.replace_repo_content(valid_pos(text))
         finally:
             text.detach()    
+        return IngestionResult(loaded=loaded, errors=errors)
